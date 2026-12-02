@@ -1,3 +1,5 @@
+import Image from "next/image";
+import { AtelierCategories } from "./_components/atelier-links";
 import type { Metadata } from "next";
 import Link from "next/link";
 
@@ -28,29 +30,29 @@ export default async function Home({ searchParams }: HomePageProps) {
       {logout === "error" ? <p className="mx-auto mt-5 max-w-7xl rounded-xl bg-red-50 p-3 text-sm text-red-800" role="alert">Deconectarea nu a putut fi finalizată. Încearcă din nou.</p> : null}
       {blocks.filter((block) => block.isActive).map((block) => {
         if (block.slot === "hero") return <HeroBlock block={block} key={block.slot} />;
-        if (block.slot === "categories") return <StandardSection block={block} key={block.slot} sectionId="home-categories"><TaxonomyGrid items={categories.slice(0, 6)} kind="categories" /></StandardSection>;
+        if (block.slot === "categories") return <StandardSection block={block} key={block.slot} sectionId="home-categories"><AtelierCategories /><TaxonomyGrid items={categories.slice(0, 6)} kind="categories" /></StandardSection>;
         if (block.slot === "products") return <StandardSection block={block} key={block.slot} sectionId="home-products" tinted><ProductGrid products={products} /></StandardSection>;
+        if (block.slot === "collections" && collections.length === 0) return null;
         if (block.slot === "collections") return <StandardSection block={block} key={block.slot} sectionId="home-collections"><TaxonomyGrid items={collections.slice(0, 6)} kind="collections" /></StandardSection>;
         return <PromoBlock block={block} key={block.slot} />;
       })}
+      <section className="mx-auto max-w-7xl px-5 py-12 sm:px-8"><h2 className="text-3xl">Despre atelier</h2><p className="mt-4 max-w-xl leading-7">În atelier pregătim broșe, cercei și seturi. În fotografii poți descoperi detaliile pieselor și felul în care broșele se așază pe rever.</p></section>
     </main>
   );
 }
 
 function HeroBlock({ block }: { block: HomepageBlock }) {
   return (
-    <section className="overflow-hidden border-b border-stone-200 bg-gradient-to-br from-amber-100 via-[#fbfaf6] to-emerald-100/70" data-homepage-slot="hero">
-      <div className="mx-auto grid max-w-7xl gap-10 px-5 py-16 sm:px-8 sm:py-24 lg:grid-cols-[1.15fr_0.85fr] lg:items-center">
-        <div>
-          {block.eyebrow ? <p className="text-sm font-semibold uppercase tracking-[0.22em] text-emerald-800">{block.eyebrow}</p> : null}
-          <h1 className="mt-5 max-w-3xl text-4xl font-semibold tracking-tight text-stone-950 sm:text-6xl">{block.title}</h1>
-          {block.subtitle ? <p className="mt-6 max-w-2xl text-lg leading-8 text-stone-600">{block.subtitle}</p> : null}
-          {block.ctaLabel && block.ctaHref ? <div className="mt-8 flex flex-wrap gap-3"><Link className="rounded-full bg-emerald-900 px-6 py-3 font-semibold text-white transition hover:bg-emerald-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-800" href={block.ctaHref}>{block.ctaLabel}</Link><Link className="rounded-full border border-stone-300 bg-white/70 px-6 py-3 font-semibold text-stone-800 transition hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-800" href="/categories">Vezi categoriile</Link></div> : null}
-        </div>
-        <div className="rounded-[2rem] border border-white/70 bg-white/65 p-6 shadow-xl shadow-emerald-950/5 backdrop-blur sm:p-8">
-          <p className="text-sm font-semibold text-emerald-900">De ce handmade?</p>
-          <ul className="mt-5 grid gap-4 text-stone-700"><li className="rounded-2xl bg-white px-5 py-4">Lucrat cu atenție, nu în serie industrială</li><li className="rounded-2xl bg-white px-5 py-4">Opțiuni unicat și realizate la comandă</li><li className="rounded-2xl bg-white px-5 py-4">Livrare oriunde în România</li></ul>
-        </div>
+    <section className="mx-auto grid max-w-7xl items-center gap-8 px-5 py-12 sm:px-8 lg:grid-cols-[.9fr_1.1fr] lg:py-20" data-homepage-slot="hero">
+      <div>
+        <p className="text-sm uppercase tracking-[.2em] text-emerald-900">{block.eyebrow ?? "Din atelier"}</p>
+        <h1 className="my-6 max-w-xl text-5xl leading-[1.07] sm:text-6xl">{block.title === "Obiecte handmade pentru gesturi care rămân." ? "Creații handmade, pentru tine și pentru cei dragi" : block.title}</h1>
+        {block.isConfigured && block.subtitle ? <p className="mb-6 max-w-lg leading-7">{block.subtitle}</p> : null}
+        <Link href="/shop" className="inline-block rounded-full bg-emerald-950 px-7 py-3 font-semibold text-white hover:bg-emerald-800">Explorează catalogul</Link>
+        {block.ctaLabel && block.ctaHref && block.ctaHref !== "/shop" ? <Link className="ml-4 underline" href={block.ctaHref}>{block.ctaLabel}</Link> : null}
+      </div>
+      <div className="relative aspect-video overflow-hidden rounded-xl bg-[#eee8df]">
+        <Image src="/atelier/3.webp" alt="Broșă în formă de brad, cu detalii roșii și verzi, pe o creangă" fill preload sizes="(max-width: 1024px) 95vw, 640px" className="object-contain" />
       </div>
     </section>
   );

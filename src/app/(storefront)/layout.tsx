@@ -20,7 +20,7 @@ export default async function StorefrontLayout({
   const informationPages = await listPublishedContentPages();
   return (
     <CartProvider>
-      <div className="min-h-screen bg-[#fbfaf6] text-stone-900">
+      <div className="atelier-store min-h-screen bg-[#fcf8f0] text-[#302f2c]">
       <header className="border-b border-stone-200/80 bg-white/95">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-5 py-4 sm:px-8">
           <Link
