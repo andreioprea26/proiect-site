@@ -28,8 +28,8 @@ export type HomepageBlock = {
 export const HOMEPAGE_DEFAULTS: Record<HomepageSlot, HomepageBlock> = {
   hero: {
     slot: "hero",
-    eyebrow: "Lucrat manual în România",
-    title: "Obiecte handmade pentru gesturi care rămân.",
+    eyebrow: "Din atelier",
+    title: "Creații handmade, pentru tine și pentru cei dragi",
     subtitle: "Descoperă produse realizate în serii mici, unicate și creații pregătite special la comandă.",
     ctaLabel: "Descoperă Magazinul",
     ctaHref: "/shop",

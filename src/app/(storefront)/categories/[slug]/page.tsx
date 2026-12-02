@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 
 import { getTaxonomyPage } from "@/lib/storefront/catalog";
 
+import { atelier } from "../../_components/atelier";
 import { ProductGrid } from "../../_components/product-grid";
 
 type CategoryPageProps = { params: Promise<{ slug: string }> };
@@ -39,6 +40,9 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
         headingLevel={2}
         products={result.products}
       />
+      {atelier.some((category) => category.slug === slug) && (
+        <Link href={`/atelier/${slug}`} className="mt-8 inline-block text-emerald-900 underline">Vezi galeria atelierului</Link>
+      )}
     </main>
   );
 }

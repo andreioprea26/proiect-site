@@ -1,3 +1,4 @@
+import { AtelierLinks } from "../_components/atelier-links";
 import type { Metadata } from "next";
 
 import { getShopData } from "@/lib/storefront/catalog";
@@ -33,13 +34,14 @@ export default async function ShopPage({
     <main className="mx-auto max-w-7xl px-5 py-12 sm:px-8 sm:py-16">
       <header className="max-w-3xl">
         <p className="text-sm font-semibold uppercase tracking-[0.18em] text-emerald-800">
-          Catalog public
+          Din atelier
         </p>
         <h1 className="mt-3 text-4xl font-semibold tracking-tight sm:text-5xl">Magazin</h1>
         <p className="mt-5 text-lg leading-8 text-stone-600">
           Descoperă produsele disponibile acum, unicatele și creațiile realizate
           la comandă.
         </p>
+        <div className="mt-6"><AtelierLinks /></div>
       </header>
 
       <div className="mt-8">
