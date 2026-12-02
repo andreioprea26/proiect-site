@@ -11,7 +11,7 @@ export default async function AtelierPage({ params }: { params: Promise<{ catego
   return <main className="mx-auto max-w-7xl px-5 py-12 sm:px-8">
     <Link href="/shop" className="text-emerald-900 underline">Înapoi la catalog</Link>
     <h1 className="my-5 text-5xl">{category.title}</h1>
-    <p className="mb-6">Modele din gama pentru lansare.</p>
+    <Link href={`/categories/${categorie}`} className="mb-6 inline-block text-emerald-900 underline">Vezi produsele și prețurile</Link>
     <AtelierLinks />
     {category.groups.map((group) => <section key={group.title} className="mt-12">
       <h2 className="mb-5 text-3xl">{group.title}</h2>
